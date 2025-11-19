@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Read Script – MyScripts</title>
+  <link rel="stylesheet" href="./css/script.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/logo.png" alt="MyScripts Logo" class="logo-img">
+      </a>
+    </div>
+    <ul class="nav-links">
+     <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="post.html">Post-Scripts</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Script Content ===== -->
+  <section class="script-content">
+    <div class="container">
+      <h1 id="scriptTitle">Script Title</h1>
+      <p id="scriptBody">Script content goes here...</p>
+      <a href="post.html" class="back-btn">← Back to Scripts</a>
+    </div>
+  </section>
+
+  <script>
+    // Read the script data from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const title = urlParams.get('title') || "Untitled Script";
+    const content = urlParams.get('content') || "No content available.";
+
+    document.getElementById('scriptTitle').textContent = decodeURIComponent(title.replace(/\+/g, ' '));
+    document.getElementById('scriptBody').textContent = decodeURIComponent(content.replace(/\+/g, ' '));
+  </script>
+</body>
+</html>
